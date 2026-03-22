@@ -13,67 +13,111 @@ export function Premium() {
   return (
     <>
       <style>{`
-        @keyframes shimmer {
-          0%   { background-position: -300% center; }
-          100% { background-position: 300% center; }
+        @keyframes borderSpin {
+          from { transform: rotate(0deg); }
+          to   { transform: rotate(360deg); }
+        }
+
+        .q-wrap {
+          position: relative;
+          border-radius: 16px;
+          padding: 1.5px;
+          overflow: hidden;
+          cursor: pointer;
+        }
+
+        .q-wrap::before {
+          content: '';
+          position: absolute;
+          inset: -60%;
+          background: conic-gradient(
+            from 0deg,
+            transparent 0%,
+            transparent 78%,
+            #a07848 82%,
+            #d4b080 86%,
+            #a07848 90%,
+            transparent 94%,
+            transparent 100%
+          );
+          animation: borderSpin 9s linear infinite;
+          z-index: 0;
         }
 
         .q-card {
           position: relative;
-          border-radius: 14px;
-          padding: 1.5px;
-          background: linear-gradient(
-            120deg,
-            #c8a96e 0%,
-            #e8d5a3 20%,
-            #b8934a 40%,
-            #f5e6b8 55%,
-            #c8a96e 70%,
-            #e8d5a3 85%,
-            #b8934a 100%
-          );
-          background-size: 300% 100%;
-          animation: shimmer 3.5s linear infinite;
-          cursor: pointer;
-          transition: box-shadow 0.3s ease;
-        }
-
-        .q-card:hover {
-          box-shadow: 0 4px 24px rgba(184, 147, 74, 0.22);
-        }
-
-        .q-card-inner {
-          border-radius: 12.5px;
+          z-index: 1;
+          border-radius: 14.5px;
           padding: 18px 16px;
           display: flex;
           align-items: flex-start;
-          gap: 13px;
-          background: #f5ede0;
+          gap: 14px;
           height: 100%;
-          width: 100%;
           box-sizing: border-box;
+          background: rgba(252, 246, 237, 0.55);
+          backdrop-filter: blur(18px) saturate(140%);
+          -webkit-backdrop-filter: blur(18px) saturate(140%);
+          box-shadow:
+            6px 6px 14px rgba(180, 145, 95, 0.18),
+            -4px -4px 10px rgba(255, 255, 255, 0.72),
+            inset 0 1px 0 rgba(255, 255, 255, 0.6),
+            inset 0 -1px 0 rgba(180, 145, 95, 0.08);
+          transition: box-shadow 0.3s ease, background 0.3s ease;
         }
 
-        .q-icon-wrap {
+        .q-wrap:hover .q-card {
+          background: rgba(252, 246, 237, 0.7);
+          box-shadow:
+            8px 8px 20px rgba(160, 120, 72, 0.22),
+            -5px -5px 14px rgba(255, 255, 255, 0.82),
+            inset 0 1px 0 rgba(255, 255, 255, 0.7),
+            inset 0 -1px 0 rgba(180, 145, 95, 0.1);
+        }
+
+        .q-icon {
           flex-shrink: 0;
-          width: 36px;
-          height: 36px;
-          border-radius: 8px;
-          border: 1px solid rgba(184, 147, 74, 0.5);
+          width: 42px;
+          height: 42px;
+          border-radius: 50%;
           display: flex;
           align-items: center;
           justify-content: center;
-          background: rgba(184, 147, 74, 0.08);
+          position: relative;
+          background: radial-gradient(
+            circle at 35% 35%,
+            rgba(255, 255, 255, 0.9) 0%,
+            rgba(232, 210, 168, 0.55) 50%,
+            rgba(195, 158, 100, 0.35) 100%
+          );
+          box-shadow:
+            3px 3px 8px rgba(160, 120, 72, 0.25),
+            -2px -2px 6px rgba(255, 255, 255, 0.85),
+            inset 0 1px 2px rgba(255,255,255,0.7),
+            inset 0 -1px 2px rgba(160, 120, 72, 0.15);
+          border: 1px solid rgba(200, 168, 110, 0.4);
+        }
+
+        .q-icon::after {
+          content: '';
+          position: absolute;
+          top: 4px;
+          left: 6px;
+          width: 12px;
+          height: 5px;
+          border-radius: 50%;
+          background: rgba(255,255,255,0.6);
+          filter: blur(2px);
         }
 
         .q-text {
           font-size: 13.5px;
-          line-height: 1.5;
-          color: #4a3a28;
+          line-height: 1.6;
+          color: #4a3820;
           font-family: 'Inter', sans-serif;
           font-weight: 400;
-          letter-spacing: 0.01em;
+          letter-spacing: 0.015em;
           text-align: left;
+          padding-top: 2px;
         }
       `}</style>
 
@@ -84,14 +128,15 @@ export function Premium() {
           alignItems: "center",
           justifyContent: "center",
           padding: "32px",
-          background: "#ffffff",
+          background:
+            "radial-gradient(ellipse at 30% 40%, #f0e4cc 0%, #f8f2e8 40%, #ede3d4 70%, #f5edd9 100%)",
         }}
       >
         <div
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(3, 1fr)",
-            gap: "14px",
+            gap: "16px",
             maxWidth: "780px",
             width: "100%",
           }}
@@ -99,10 +144,16 @@ export function Premium() {
           {cards.map((card, i) => {
             const Icon = card.icon;
             return (
-              <div key={i} className="q-card">
-                <div className="q-card-inner">
-                  <div className="q-icon-wrap">
-                    <Icon size={17} color="#b8934a" />
+              <div key={i} className="q-wrap">
+                <div className="q-card">
+                  <div className="q-icon">
+                    <Icon
+                      size={18}
+                      style={{
+                        color: "#8a6030",
+                        filter: "drop-shadow(0 1px 1px rgba(255,255,255,0.5))",
+                      }}
+                    />
                   </div>
                   <span className="q-text">{card.text}</span>
                 </div>
