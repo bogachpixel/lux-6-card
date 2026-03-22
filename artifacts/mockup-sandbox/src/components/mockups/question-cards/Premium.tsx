@@ -129,11 +129,8 @@ export function Premium() {
 
         .q-arrow {
           position: absolute;
-          bottom: 12px;
+          bottom: 11px;
           right: 13px;
-          width: 22px;
-          height: 22px;
-          border-radius: 50%;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -184,16 +181,30 @@ export function Premium() {
                   <span className="q-text">{card.text}</span>
                   <div className="q-arrow">
                     <svg
-                      width="13"
-                      height="13"
-                      viewBox="0 0 13 13"
+                      width="36"
+                      height="14"
+                      viewBox="0 0 36 14"
                       fill="none"
                       xmlns="http://www.w3.org/2000/svg"
                     >
+                      <defs>
+                        <linearGradient id={`ag${i}`} x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#c4a060" stopOpacity="0.3" />
+                          <stop offset="55%" stopColor="#d4b878" />
+                          <stop offset="100%" stopColor="#a07848" />
+                        </linearGradient>
+                      </defs>
+                      <line
+                        x1="1" y1="7" x2="29" y2="7"
+                        stroke={`url(#ag${i})`}
+                        strokeWidth="1"
+                        strokeLinecap="round"
+                      />
                       <path
-                        d="M2.5 10.5L10.5 2.5M10.5 2.5H4.5M10.5 2.5V8.5"
-                        stroke="#a07848"
-                        strokeWidth="1.6"
+                        d="M 22 3 L 30 7 L 22 11"
+                        fill="none"
+                        stroke={`url(#ag${i})`}
+                        strokeWidth="1.1"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                       />
