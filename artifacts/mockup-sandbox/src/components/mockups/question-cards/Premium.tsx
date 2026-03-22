@@ -48,7 +48,7 @@ export function Premium() {
           position: relative;
           z-index: 1;
           border-radius: 14.5px;
-          padding: 18px 16px;
+          padding: 18px 16px 30px 16px;
           display: flex;
           align-items: flex-start;
           gap: 14px;
@@ -119,6 +119,32 @@ export function Premium() {
           text-align: left;
           padding-top: 2px;
         }
+
+        @keyframes arrowPulse {
+          0%   { opacity: 0; transform: translate(0, 2px); }
+          30%  { opacity: 0.75; transform: translate(0, 0); }
+          60%  { opacity: 0.75; transform: translate(0, 0); }
+          100% { opacity: 0; transform: translate(0, 2px); }
+        }
+
+        .q-arrow {
+          position: absolute;
+          bottom: 12px;
+          right: 13px;
+          width: 22px;
+          height: 22px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          animation: arrowPulse 2.8s ease-in-out infinite;
+        }
+
+        .q-wrap:nth-child(2) .q-arrow { animation-delay: 0.4s; }
+        .q-wrap:nth-child(3) .q-arrow { animation-delay: 0.8s; }
+        .q-wrap:nth-child(4) .q-arrow { animation-delay: 1.2s; }
+        .q-wrap:nth-child(5) .q-arrow { animation-delay: 1.6s; }
+        .q-wrap:nth-child(6) .q-arrow { animation-delay: 2.0s; }
       `}</style>
 
       <div
@@ -156,6 +182,23 @@ export function Premium() {
                     />
                   </div>
                   <span className="q-text">{card.text}</span>
+                  <div className="q-arrow">
+                    <svg
+                      width="13"
+                      height="13"
+                      viewBox="0 0 13 13"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.5 10.5L10.5 2.5M10.5 2.5H4.5M10.5 2.5V8.5"
+                        stroke="#a07848"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </div>
                 </div>
               </div>
             );
